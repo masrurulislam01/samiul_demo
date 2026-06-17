@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Samiul Islam — Shopify & WordPress Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f6f4f0;
+    --cream: #ede9e1;
+    --accent: #2563eb;
+    --accent2: #7c3aed;
+    --muted: #6b7280;
+    --border: rgba(10,10,15,0.1);
+    --card-bg: #ffffff;
+    --glow: rgba(37,99,235,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(246,244,240,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink);
+    color: #fff !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(37,99,235,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 10% 80%, rgba(124,58,237,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  /* Signature element: a large ghost monogram behind the hero text */
+  .hero-monogram {
+    position: absolute;
+    right: -2rem; top: 50%;
+    transform: translateY(-55%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(14rem, 25vw, 22rem);
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(10,10,15,0.055);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+  .hero-inner {
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-bio {
+    font-size: 1.125rem;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+    font-weight: 400;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 2rem;
+  }
+  .about-card p {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .about-card p:last-child { margin-bottom: 0; }
+  .info-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .info-list li {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.9rem; color: var(--muted);
+  }
+  .info-list .icon {
+    width: 2rem; height: 2rem; border-radius: 0.5rem;
+    background: var(--cream); display: grid; place-items: center;
+    font-size: 0.875rem; flex-shrink: 0;
+  }
+  .info-list strong { color: var(--ink); font-weight: 500; }
+
+  /* ── SERVICES ── */
+  #services {}
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--glow), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,99,235,0.1); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 3rem; height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--cream);
+    display: grid; place-items: center;
+    font-size: 1.375rem;
+    margin-bottom: 1.25rem;
+  }
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    margin-bottom: 0.625rem;
+    position: relative;
+  }
+  .service-card p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* ── EXPERIENCE (Timeline) ── */
+  #experience { background: var(--cream); }
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 180px 1px 1fr;
+    gap: 0 2rem;
+    padding-bottom: 2.5rem;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item:last-child .timeline-line { display: none; }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-top: 0.15rem;
+    text-align: right;
+    line-height: 1.5;
+  }
+  .timeline-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .timeline-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+  }
+  .timeline-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 6px;
+  }
+  .timeline-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .timeline-content .duration {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-content p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── SKILLS ── */
+  #skills {}
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .skill-group {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+  }
+  .skill-group h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8125rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ── PLATFORMS ── */
+  .platform-logos {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    margin-top: 2rem;
+  }
+  .plat {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.125rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .plat-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--cream); }
+  .edu-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    display: flex; align-items: flex-start; gap: 1.5rem;
+  }
+  .edu-icon {
+    width: 3.5rem; height: 3.5rem;
+    border-radius: 0.875rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: grid; place-items: center;
+    font-size: 1.5rem; flex-shrink: 0; color: #fff;
+  }
+  .edu-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .edu-body .degree {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.5rem;
+  }
+  .edu-body p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  #contact {}
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .contact-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+  .contact-info p {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link .cl-icon {
+    width: 2.25rem; height: 2.25rem;
+    border-radius: 0.625rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    display: grid; place-items: center; font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+  .contact-form-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .form-field label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--accent); }
+  .form-field textarea { min-height: 100px; }
+  .form-submit {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    padding: 0.875rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem 3rem;
+    font-size: 0.8125rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero h1 { font-size: 2.5rem; }
+    .about-grid, .contact-grid, .services-grid, .skills-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-date { text-align: left; }
+    .timeline-spine { display: none; }
+    .hero-monogram { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    footer { justify-content: center; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up { opacity: 1; transform: none; }
+    .hero-badge::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SI<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-monogram">SI</div>
+  <div class="hero-inner">
+    <div class="hero-badge fade-up">Available for freelance projects</div>
+    <h1 class="fade-up">
+      Md. Samiul<br>Islam —<br><em>Web Expert.</em>
+    </h1>
+    <p class="hero-bio fade-up">
+      Shopify &amp; WordPress specialist based in Dhaka, Bangladesh. I build fast, conversion-ready eCommerce stores, premium themes, pixel-perfect landing pages, and scalable digital presences.
+    </p>
+    <div class="hero-actions fade-up">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+    <div class="hero-stats fade-up">
+      <div>
+        <div class="stat-val">7+</div>
+        <div class="stat-label">Years on Namecheap</div>
+      </div>
+      <div>
+        <div class="stat-val">6</div>
+        <div class="stat-label">Freelance Platforms</div>
+      </div>
+      <div>
+        <div class="stat-val">208</div>
+        <div class="stat-label">Posts Published</div>
+      </div>
+      <div>
+        <div class="stat-val">1.3K</div>
+        <div class="stat-label">Network Connections</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">WHO I AM</p>
+    <h2 class="section-title fade-up">A builder, not just<br>a developer.</h2>
+    <div class="about-grid">
+      <div class="about-card fade-up">
+        <p>I'm Md. Samiul Islam, a passionate web designer and digital marketing professional from Sirajganj, now working out of Dhaka, Bangladesh. With over seven years of hands-on experience across platforms like Namecheap, Envato, Google for Publishers, Fiverr, Upwork, and Freelancer, I've sharpened my craft to deliver results — not just beautiful interfaces.</p>
+        <p>My work sits at the intersection of design and growth: premium WordPress themes, Shopify stores built for conversion, WooCommerce setups, AliDropship integrations, and landing pages that turn visitors into customers. I understand both the technical execution and the business logic behind every decision I make.</p>
+        <p>When I'm not building stores, I'm exploring the latest in digital marketing, plugin licensing, and pixel-level pixel setups — because great digital commerce is always moving forward.</p>
+      </div>
+      <div class="fade-up">
+        <ul class="info-list">
+          <li><span class="icon">📍</span><div><strong>Current Location</strong><br>Dhaka, Bangladesh</div></li>
+          <li><span class="icon">🏡</span><div><strong>Hometown</strong><br>Sirajganj, Bangladesh</div></li>
+          <li><span class="icon">🎓</span><div><strong>Education</strong><br>Institute of Information Technology Bogra (IITB)</div></li>
+          <li><span class="icon">💼</span><div><strong>Role</strong><br>Shopify & WordPress Specialist</div></li>
+          <li><span class="icon">🌐</span><div><strong>Specialty</strong><br>Web Design · Digital Marketing · eCommerce</div></li>
+          <li><span class="icon">🕐</span><div><strong>Status</strong><br>Open to new projects</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">WHAT I DO</p>
+    <h2 class="section-title fade-up">Services built<br>around your growth.</h2>
+    <p class="section-sub fade-up">From store setup to digital marketing, I handle the full web stack so you can focus on running your business.</p>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">🛒</div>
+        <h3>Shopify Store Setup</h3>
+        <p>Full Shopify store creation, theme customisation, app integration, and launch-ready configuration optimised for conversions.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">⚡</div>
+        <h3>WordPress & WooCommerce</h3>
+        <p>Custom WordPress sites, WooCommerce stores, premium theme setup, plugin configuration, and ongoing performance tuning.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📦</div>
+        <h3>Dropshipping Setup</h3>
+        <p>End-to-end AliDropship and WooCommerce dropshipping store setup, product importing, and automated fulfillment workflows.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎨</div>
+        <h3>Landing Page Design</h3>
+        <p>Pixel-perfect, high-converting landing pages designed to capture leads, showcase products, and drive measurable action.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🔌</div>
+        <h3>Premium Plugin Licensing</h3>
+        <p>Access to premium WordPress and WooCommerce plugins, theme licences, and digital products for professional-grade builds.</p>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📈</div>
+        <h3>Digital Marketing</h3>
+        <p>SEO strategy, Google Publisher setup, Facebook Marketplace, and social campaigns to grow your store's organic and paid reach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">WORK HISTORY</p>
+    <h2 class="section-title fade-up">Seven years of<br>building in public.</h2>
+    <p class="section-sub fade-up">Across platforms, niches, and clients — here's where I've invested my expertise.</p>
+    <div class="timeline fade-up">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2019 — Present<br>6 yrs 11 mos</div>
+        <div class="timeline-spine">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <h3>Namecheap.com</h3>
+          <div class="duration">Domain & Hosting Specialist</div>
+          <p>Domain management, web hosting configuration, SSL setup, and DNS management for client projects. Long-standing partnership across hundreds of projects requiring reliable infrastructure.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Oct 2021 — Present<br>4 yrs 8 mos</div>
+        <div class="timeline-spine">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <h3>Envato</h3>
+          <div class="duration">Theme & Plugin Author / Buyer</div>
+          <p>Purchasing and implementing premium WordPress themes, plugins, and digital assets from Envato Market (ThemeForest, CodeCanyon) for client projects across diverse industries.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2022 — Present<br>4 yrs 3 mos</div>
+        <div class="timeline-spine">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <h3>Google for Publishers</h3>
+          <div class="duration">Ad Revenue & Publisher Strategy</div>
+          <p>Implementing Google AdSense and Google for Publishers strategies, optimising ad placements for maximum revenue without compromising user experience on content sites.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Mar 2022 — Present<br>4 yrs 3 mos</div>
+        <div class="timeline-spine">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <h3>Freelancer · Fiverr · Upwork</h3>
+          <div class="duration">Freelance Web Developer & Designer</div>
+          <p>Delivering Shopify stores, WordPress websites, landing pages, and digital marketing services to international clients across three major freelance platforms simultaneously.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2022 — Present<br>3 yrs 9 mos</div>
+        <div class="timeline-spine">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <h3>Facebook Marketplace Assistant</h3>
+          <div class="duration">Social Commerce & Marketplace Operations</div>
+          <p>Managing Facebook Marketplace operations, product listings, and buyer communications — bridging social commerce with professional eCommerce strategy for local and regional markets.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">TOOLS & TECH</p>
+    <h2 class="section-title fade-up">The stack I use<br>every day.</h2>
+    <p class="section-sub fade-up">A collection of platforms, frameworks, and tools that power the work I deliver.</p>
+    <div class="skills-grid fade-up">
+      <div class="skill-group">
+        <h3>⚙️ eCommerce Platforms</h3>
+        <div class="skill-tags">
+          <span class="tag">Shopify</span>
+          <span class="tag">WooCommerce</span>
+          <span class="tag">AliDropship</span>
+          <span class="tag">Facebook Shop</span>
+          <span class="tag">Marketplace</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>🎨 Design & CMS</h3>
+        <div class="skill-tags">
+          <span class="tag">WordPress</span>
+          <span class="tag">Elementor</span>
+          <span class="tag">Divi</span>
+          <span class="tag">Landing Pages</span>
+          <span class="tag">Pixel Setup</span>
+          <span class="tag">Theme Customisation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>📣 Digital Marketing</h3>
+        <div class="skill-tags">
+          <span class="tag">SEO</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">Facebook Ads</span>
+          <span class="tag">AdSense</span>
+          <span class="tag">Content Strategy</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>🛠️ Infrastructure & Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Namecheap</span>
+          <span class="tag">cPanel</span>
+          <span class="tag">SSL / DNS</span>
+          <span class="tag">Envato Market</span>
+          <span class="tag">Google for Publishers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="platform-logos fade-up">
+      <div class="plat"><span class="plat-dot" style="background:#96BF48"></span>Shopify</div>
+      <div class="plat"><span class="plat-dot" style="background:#7952B3"></span>WordPress</div>
+      <div class="plat"><span class="plat-dot" style="background:#96588A"></span>WooCommerce</div>
+      <div class="plat"><span class="plat-dot" style="background:#FF6900"></span>AliDropship</div>
+      <div class="plat"><span class="plat-dot" style="background:#D44638"></span>Google</div>
+      <div class="plat"><span class="plat-dot" style="background:#1da462"></span>Envato</div>
+      <div class="plat"><span class="plat-dot" style="background:#1877F2"></span>Facebook</div>
+      <div class="plat"><span class="plat-dot" style="background:#1DBF73"></span>Fiverr</div>
+      <div class="plat"><span class="plat-dot" style="background:#6FDA44"></span>Upwork</div>
+      <div class="plat"><span class="plat-dot" style="background:#0E76A8"></span>Freelancer</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-eyebrow fade-up">EDUCATION</p>
+    <h2 class="section-title fade-up">Where it all started.</h2>
+    <div class="edu-card fade-up">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-body">
+        <h3>Institute of Information Technology Bogra (IITB)</h3>
+        <div class="degree">Information Technology</div>
+        <p>Completed foundational and advanced studies in information technology at IITB — one of Bangladesh's leading IT institutes. This education laid the groundwork for a career in web development, digital systems, and eCommerce — all skills that now serve clients across the globe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info fade-up">
+        <p class="section-eyebrow">GET IN TOUCH</p>
+        <h2>Let's build something great together.</h2>
+        <p>Whether you need a Shopify store from scratch, a WordPress rebuild, a killer landing page, or a complete digital marketing strategy — I'm ready to help. Reach out and let's talk.</p>
+        <div class="contact-links">
+          <a href="#" class="contact-link">
+            <span class="cl-icon">📍</span>
+            Dhaka, Bangladesh (Open to Remote)
+          </a>
+          <a href="https://www.facebook.com/samiul.islam" target="_blank" class="contact-link">
+            <span class="cl-icon">👤</span>
+            Md. Samiul Islam on Facebook
+          </a>
+          <a href="https://www.fiverr.com" target="_blank" class="contact-link">
+            <span class="cl-icon">💼</span>
+            Available on Fiverr, Upwork & Freelancer
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-card fade-up">
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="Stack Dev">
+        </div>
+        <div class="form-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="stackdev@example.com">
+        </div>
+        <div class="form-field">
+          <label>What do you need?</label>
+          <input type="text" placeholder="e.g. Shopify store, WordPress site…">
+        </div>
+        <div class="form-field">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your project…"></textarea>
+        </div>
+        <button class="form-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 <strong>Md. Samiul Islam</strong>. All rights reserved.</span>
+  <span>Built with Stack Dev · Dhaka, Bangladesh · <a href="#home">Back to top ↑</a></span>
+</footer>
+
+<script>
+  // Scroll-triggered fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.services-grid, .skills-grid, .about-grid, .contact-grid').forEach(grid => {
+    [...grid.querySelectorAll('.fade-up')].forEach((el, i) => {
+      el.style.transitionDelay = `${i * 80}ms`;
+    });
+  });
+</script>
+</body>
+</html>
